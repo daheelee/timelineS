@@ -50,15 +50,15 @@ durSummary <- function(df, start, end, group = NA, timeunit = "days"){
 
 
   # Print Summary
-  df <- if (is.na(group)){df} else (df %>% group_by_(as.name(group)))
+  df <- if (is.na(group)){df} else (df %>% group_by(pick(all_of(group))))
   summary <- df %>%
-    summarize_(min = ~min(duration, na.rm = T),
-               Qt1 = ~quantile(duration, probs = 0.25, na.rm = T),
-               median = ~median(duration, na.rm = T),
-               mean = ~mean(duration, na.rm = T),
-               Qt3 = ~quantile(duration, probs = 0.75, na.rm = T),
-               max = ~max(duration, na.rm = T),
-               sd = ~sd(duration, na.rm = T))
+    summarize(min = min(duration, na.rm = T),
+               Qt1 = quantile(duration, probs = 0.25, na.rm = T),
+               median = median(duration, na.rm = T),
+               mean = mean(duration, na.rm = T),
+               Qt3 = quantile(duration, probs = 0.75, na.rm = T),
+               max = max(duration, na.rm = T),
+               sd = sd(duration, na.rm = T))
   if(is.na(group)){
     summary <- round(summary[,(ncol(summary) - 6):ncol(summary)], 2)
   } else {
